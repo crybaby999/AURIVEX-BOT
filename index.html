@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c32">
+<title>Nova Capital | Demo</title>
+
+<style>
+:root {
+  --navy:#101c32;
+  --navy2:#172943;
+  --gold:#c6a45c;
+  --bg:#f4f6fa;
+  --white:#fff;
+  --muted:#8b96a8;
+  --green:#16885a;
+  --border:#e8ebf1;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--navy);
+  font-family:Arial, sans-serif;
+}
+button {font:inherit;cursor:pointer}
+.demo-banner {
+  background:#fff0d6;
+  color:#805719;
+  text-align:center;
+  padding:9px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:19px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.logo {
+  background:var(--gold);
+  color:var(--navy);
+  width:39px;height:39px;
+  display:grid;place-items:center;
+  border-radius:9px;
+  font-size:20px;
+}
+.brand small {
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  margin-top:4px;
+  letter-spacing:2px;
+}
+.status {
+  border:1px solid #53627a;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:10px;
+  color:#d8e0ec;
+}
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:23px 17px 100px;
+}
+.welcome {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+h1 {font-size:23px;margin:0 0 7px}
+.subtitle {font-size:13px;color:var(--muted)}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:19px;
+  margin-bottom:16px;
+}
+.balance {
+  background:linear-gradient(130deg,var(--navy),#263d5b);
+  color:white;
+  border:0;
+  padding:24px;
+}
+.balance-label {
+  color:#b6c1d0;
+  font-size:12px;
+}
+.balance-number {
+  font-size:34px;
+  font-weight:bold;
+  margin:13px 0;
+  letter-spacing:-1px;
+}
+.balance-footer {
+  display:flex;
+  gap:35px;
+  flex-wrap:wrap;
+  margin-top:23px;
+}
+.balance-footer small {
+  display:block;
+  color:#b6c1d0;
+  margin-bottom:6px;
+}
+.balance-footer strong {font-size:15px}
+.green {color:#7ee0aa}
+.gold {color:var(--gold)}
+.section-title {
+  font-size:16px;
+  margin:23px 0 13px;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.stat-label {color:var(--muted);font-size:11px}
+.stat-value {font-size:19px;font-weight:bold;margin-top:10px}
+.plan-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+.plan {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
+}
+.plan h3 {font-size:15px;margin:0 0 8px}
+.plan p {font-size:12px;color:var(--muted);line-height:1.6}
+.plan-price {font-size:21px;font-weight:bold;margin:13px 0}
+.plan button,.primary {
+  background:var(--navy);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:11px 15px;
+  width:100%;
+  font-weight:bold;
+  font-size:12px;
+}
+.plan button:active,.primary:active {opacity:.8}
+.secondary {
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--border);
+  padding:11px 15px;
+  border-radius:8px;
+}
+table {width:100%;border-collapse:collapse;font-size:12px}
+th,td {
+  padding:13px 7px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+th {color:var(--muted);font-weight:normal}
+.muted {color:var(--muted)}
+.page {display:none}
+.page.active {display:block}
+nav {
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+  z-index:5;
+}
+nav button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:10px;
+  display:grid;
+  gap:5px;
+  justify-items:center;
+}
+nav button span {font-size:19px}
+nav button.active {color:var(--gold);font-weight:bold}
+.profile-row {
+  display:flex;
+  justify-content:space-between;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.empty {color:var(--muted);font-size:13px;padding:12px 0}
+.notice {
+  background:#fff8e9;
+  border:1px solid #f1dfba;
+  padding:13px;
+  border-radius:10px;
+  color:#795b28;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:16px;
+}
+@media(max-width:600px) {
+  .stats {grid-template-columns:1fr 1fr}
+  .plan-grid {grid-template-columns:1fr}
+  .balance-number {font-size:30px}
+  main {padding:19px 13px 100px}
+  .card {padding:16px}
+}
+</style>
+</head>
+
+<body>
+<div class="demo-banner">
+  DEMONSTRATION PLATFORM — NO REAL MONEY INVOLVED
+</div>
+
+<header>
+  <div class="brand">
+    <div class="logo">N</div>
+    <div>
+      NOVA CAPITAL
+      <small>INVESTMENT DEMO</small>
+    </div>
+  </div>
+  <div class="status">● DEMO ACCOUNT</div>
+</header>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+  <div class="welcome">
+    <div>
+      <h1>Welcome, Investor</h1>
+      <div class="subtitle">Your demonstration portfolio overview</div>
+    </div>
+  </div>
+
+  <div class="card balance">
+    <div class="balance-label">TOTAL DEMO BALANCE</div>
+    <div class="balance-number" id="balance">$5,000.00</div>
+    <div class="balance-footer">
+      <div>
+        <small>Demo profit</small>
+        <strong class="green" id="profit">+$250.00</strong>
+      </div>
+      <div>
+        <small>Active demo plans</small>
+        <strong id="activeCount">2</strong>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Portfolio overview</h2>
+  <div class="stats">
+    <div class="card">
+      <div class="stat-label">Starting balance</div>
+      <div class="stat-value">$4,750</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Demo profit</div>
+      <div class="stat-value green">+$250</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Investments</div>
+      <div class="stat-value" id="investmentCount">2</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Available demo plans</h2>
+  <div class="plan-grid" id="dashboardPlans"></div>
+
+  <div class="notice">
+    All balances, plans and returns shown here are fictional.
+    This demonstration does not represent actual investments,
+    financial performance or withdrawable funds.
+  </div>
+</section>
+
+<!-- INVESTMENTS -->
+<section id="investments" class="page">
+  <h1>Investment plans</h1>
+  <p class="subtitle">Explore simulated investment scenarios.</p>
+  <div class="plan-grid" id="allPlans"></div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+  <h1>Investment history</h1>
+  <p class="subtitle">Your simulated investment activity.</p>
+  <div class="card">
+    <div id="investmentHistory" class="empty">
+      No demo investments yet.
+    </div>
+  </div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section id="transactions" class="page">
+  <h1>Transactions</h1>
+  <p class="subtitle">Simulated account activity.</p>
+  <div class="card">
+    <div id="transactionHistory" class="empty">
+      No demo transactions yet.
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+  <h1>My account</h1>
+  <p class="subtitle">Demonstration account information.</p>
+  <div class="card">
+    <div class="profile-row">
+      <span class="muted">Account name</span>
+      <strong>Demo Investor</strong>
+    </div>
+    <div class="profile-row">
+      <span class="muted">Account ID</span>
+      <strong>NC-DEMO-001</strong>
+    </div>
+    <div class="profile-row">
+      <span class="muted">Account type</span>
+      <strong>Demo</strong>
+    </div>
+    <div class="profile-row">
+      <span class="muted">Account status</span>
+      <strong class="green">Active</strong>
+    </div>
+    <div class="profile-row">
+      <span class="muted">Currency</span>
+      <strong>USD</strong>
+    </div>
+    <div class="notice">
+      This is a local demonstration account.
+      It is not connected to a real financial institution.
+    </div>
+  </div>
+  <button class="secondary" onclick="resetDemo()">Reset demo data</button>
+</section>
+
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('dashboard',this)">
+    <span>⌂</span>Home
+  </button>
+  <button onclick="showPage('investments',this)">
+    <span>◈</span>Plans
+  </button>
+  <button onclick="showPage('history',this)">
+    <span>▤</span>History
+  </button>
+  <button onclick="showPage('transactions',this)">
+    <span>⇄</span>Activity
+  </button>
+  <button onclick="showPage('profile',this)">
+    <span>◎</span>Account
+  </button>
+</nav>
+
+<script>
+const plans = [
+  {
+    name:"Starter Portfolio",
+    amount:100,
+    duration:5,
+    description:"A fictional five-day investment scenario."
+  },
+  {
+    name:"Growth Portfolio",
+    amount:250,
+    duration:10,
+    description:"A fictional ten-day investment scenario."
+  },
+  {
+    name:"Premium Portfolio",
+    amount:500,
+    duration:15,
+    description:"A fictional fifteen-day investment scenario."
+  },
+  {
+    name:"Elite Portfolio",
+    amount:1000,
+    duration:30,
+    description:"A fictional thirty-day investment scenario."
+  }
+];
+
+let investments = JSON.parse(
+  localStorage.getItem("novaDemoInvestments") || "[]"
+);
+
+let transactions = JSON.parse(
+  localStorage.getItem("novaDemoTransactions") || "[]"
+);
+
+function money(value) {
+  return "$" + Number(value).toLocaleString("en-US", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
+
+function save() {
+  localStorage.setItem(
+    "novaDemoInvestments",JSON.stringify(investments)
+  );
+  localStorage.setItem(
+    "novaDemoTransactions",JSON.stringify(transactions)
+  );
+}
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  button.classList.add("active");
+}
+
+function renderPlans() {
+  const html = plans.map((plan,index) => `
+    <div class="plan">
+      <h3>${plan.name}</h3>
+      <p>${plan.description}</p>
+      <div class="plan-price">${money(plan.amount)}</div>
+      <p>Scenario duration: ${plan.duration} days</p>
+      <button onclick="startDemo(${index})">
+        Try demo plan
+      </button>
+    </div>
+  `).join("");
+
+  document.getElementById("allPlans").innerHTML = html;
+  document.getElementById("dashboardPlans").innerHTML =
+    html;
+}
+
+function startDemo(index) {
+  const plan = plans[index];
+
+  if(investments.some(item => item.name === plan.name)) {
+    alert("This demo plan is already in your history.");
+    return;
+  }
+
+  investments.push({
+    name:plan.name,
+    amount:plan.amount,
+    duration:plan.duration,
+    date:new Date().toLocaleDateString(),
+    id:Date.now()
+  });
+
+  transactions.push({
+    type:"Simulated plan selection",
+    amount:plan.amount,
+    date:new Date().toLocaleDateString()
+  });
+
+  save();
+  renderAll();
+
+  alert(
+    "Demo plan selected: " + plan.name +
+    ". No money has been deposited or transferred."
+  );
+}
+
+function renderAll() {
+  document.getElementById("investmentCount").textContent =
+    investments.length;
+
+  document.getElementById("activeCount").textContent =
+    investments.length;
+
+  document.getElementById("investmentHistory").innerHTML =
+    investments.length
+    ? investments.map(item => `
+      <div class="profile-row">
+        <div>
+          <strong>${item.name}</strong>
+          <div class="muted">${item.date} · ${item.duration} days</div>
+        </div>
+        <strong>${money(item.amount)}</strong>
+      </div>
+    `).join("")
+    : '<div class="empty">No demo investments yet.</div>';
+
+  document.getElementById("transactionHistory").innerHTML =
+    transactions.length
+    ? transactions.map(item => `
+      <div class="profile-row">
+        <div>
+          <strong>${item.type}</strong>
+          <div class="muted">${item.date}</div>
+        </div>
+        <strong>${money(item.amount)}</strong>
+      </div>
+    `).join("")
+    : '<div class="empty">No demo transactions yet.</div>';
+}
+
+function resetDemo() {
+  if(!confirm("Reset all simulated activity?")) return;
+
+  investments = [];
+  transactions = [];
+  save();
+  renderAll();
+  alert("Demo activity has been reset.");
+}
+
+renderPlans();
+renderAll();
+</script>
+
+</body>
+</html>
