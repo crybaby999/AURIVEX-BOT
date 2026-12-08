@@ -1,0 +1,15 @@
+{
+  "name": "aurivex-demo",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo-only AURIVEX Telegram Mini App backend and dashboard. No real funds.",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env --watch server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}

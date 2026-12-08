@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>AURIVEX — Demo Admin Console</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    AURIVEX
+    <small>DEMO ADMIN</small>
+  </div>
+  <div class="header-right">
+    <span class="demo-chip">SIMULATION</span>
+    <button id="logoutBtn" class="ghost-btn hidden" type="button">Log out</button>
+  </div>
+</header>
+
+<div class="banner">
+  Admin actions only change simulated demo data. No real deposits, payouts,
+  withdrawals, payment details, or funds are involved.
+</div>
+
+<main>
+  <!-- LOGIN -->
+  <section id="loginView" class="login-card">
+    <h1>Demo admin console</h1>
+    <p>
+      Enter the admin token printed in the terminal where the server is running,
+      or set <code>ADMIN_TOKEN</code> before starting the server.
+    </p>
+    <form id="loginForm">
+      <label>Admin token
+        <input id="tokenInput" type="password" autocomplete="off" required>
+      </label>
+      <button class="primary-btn" type="submit">Open console</button>
+    </form>
+    <p id="loginError" class="error-text"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboardView" class="hidden">
+    <div class="stat-grid">
+      <div class="stat"><small>Demo users</small><strong id="statUsers">0</strong></div>
+      <div class="stat"><small>Pending investments</small><strong id="statPendingInvestments">0</strong></div>
+      <div class="stat"><small>Pending deposits</small><strong id="statPendingDeposits">0</strong></div>
+      <div class="stat"><small>Pending withdrawals</small><strong id="statPendingWithdrawals">0</strong></div>
+      <div class="stat"><small>Total simulated balance</small><strong id="statTotalBalance">€0.00</strong></div>
+      <div class="stat"><small>Total committed (simulated)</small><strong id="statTotalCommitted">€0.00</strong></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="investments" type="button">Investments</button>
+      <button class="tab" data-tab="deposits" type="button">Deposits</button>
+      <button class="tab" data-tab="withdrawals" type="button">Withdrawals</button>
+      <button class="tab" data-tab="users" type="button">Users</button>
+    </div>
+
+    <section id="tab-investments" class="tab-panel active">
+      <div class="panel-head">
+        <h2>Investment review</h2>
+        <button class="ghost-btn" onclick="loadOverview()">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Package</th>
+              <th>Amount</th>
+              <th>Expected payout</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="investmentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-deposits" class="tab-panel">
+      <div class="panel-head">
+        <h2>Simulated deposit review</h2>
+        <button class="ghost-btn" onclick="loadOverview()">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="depositsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-withdrawals" class="tab-panel">
+      <div class="panel-head">
+        <h2>Simulated withdrawal review</h2>
+        <button class="ghost-btn" onclick="loadOverview()">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="withdrawalsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-users" class="tab-panel">
+      <div class="panel-head">
+        <h2>Demo users</h2>
+        <button class="ghost-btn" onclick="loadOverview()">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Username</th>
+              <th>Type</th>
+              <th>Available</th>
+              <th>Locked</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/admin.js" defer></script>
+</body>
+</html>
