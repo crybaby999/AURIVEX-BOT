@@ -1,363 +1,44 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
-<title>AURIVEX TRADING BOT</title>
-
+<title>AURIVEX — Demo Trading Bot</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-<style>
-:root {
-  --bg: #080d18;
-  --panel: #111a2b;
-  --panel2: #172238;
-  --gold: #d6ad55;
-  --gold2: #f1d58b;
-  --text: #f5f6fa;
-  --muted: #8e9bb0;
-  --green: #39c98a;
-  --border: rgba(255,255,255,.08);
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  padding-bottom: 85px;
-}
-
-header {
-  padding: 22px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-}
-
-.brand {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: var(--gold2);
-}
-
-.brand small {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.status {
-  font-size: 10px;
-  color: var(--green);
-  border: 1px solid rgba(57,201,138,.3);
-  padding: 7px 10px;
-  border-radius: 20px;
-}
-
-main {
-  padding: 18px;
-  max-width: 700px;
-  margin: auto;
-}
-
-.welcome {
-  margin: 10px 0 20px;
-}
-
-.welcome h2 {
-  margin: 0 0 7px;
-  font-size: 23px;
-}
-
-.welcome p, .muted {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.balance-card {
-  background: linear-gradient(135deg,#1d2b45,#111827);
-  border: 1px solid rgba(214,173,85,.3);
-  padding: 22px;
-  border-radius: 18px;
-  margin-bottom: 20px;
-}
-
-.balance-card .label {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.balance {
-  font-size: 32px;
-  font-weight: 800;
-  margin: 12px 0;
-}
-
-.demo-note {
-  font-size: 11px;
-  color: var(--gold2);
-}
-
-.section-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 25px 0 14px;
-}
-
-.section-title h3 {
-  margin: 0;
-  font-size: 17px;
-}
-
-.section-title span {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.notice {
-  background: rgba(214,173,85,.08);
-  border: 1px solid rgba(214,173,85,.22);
-  padding: 13px;
-  border-radius: 12px;
-  font-size: 12px;
-  line-height: 1.6;
-  color: #e7d5ad;
-  margin-bottom: 17px;
-}
-
-.plans {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
-}
-
-.plan {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 16px 13px;
-}
-
-.plan h4 {
-  margin: 0 0 13px;
-  color: var(--gold2);
-  font-size: 15px;
-}
-
-.plan .caption {
-  color: var(--muted);
-  font-size: 10px;
-  margin-bottom: 5px;
-}
-
-.plan .amount {
-  font-size: 21px;
-  font-weight: 800;
-  margin-bottom: 13px;
-}
-
-.plan .payout {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.roi {
-  display: inline-block;
-  color: var(--green);
-  background: rgba(57,201,138,.1);
-  border-radius: 6px;
-  padding: 5px 7px;
-  font-size: 11px;
-  margin: 10px 0;
-}
-
-.plan button, .primary-btn {
-  width: 100%;
-  border: 0;
-  border-radius: 9px;
-  background: linear-gradient(135deg,var(--gold),var(--gold2));
-  color: #17130a;
-  font-weight: 800;
-  padding: 11px 8px;
-  margin-top: 8px;
-  cursor: pointer;
-}
-
-.plan .pending {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.5;
-  margin-top: 8px;
-}
-
-.stat-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.stat {
-  background: var(--panel);
-  padding: 16px;
-  border-radius: 13px;
-  border: 1px solid var(--border);
-}
-
-.stat small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.stat strong {
-  display: block;
-  margin-top: 9px;
-  font-size: 19px;
-}
-
-.page { display: none; }
-.page.active { display: block; }
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #101827;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
-  z-index: 10;
-}
-
-.nav-item {
-  background: none;
-  border: 0;
-  color: var(--muted);
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.nav-item span {
-  display: block;
-  font-size: 19px;
-  margin-bottom: 5px;
-}
-
-.nav-item.active { color: var(--gold2); }
-
-.record {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 15px;
-  margin-bottom: 10px;
-}
-
-.record strong { display: block; margin-bottom: 7px; }
-
-.record small { color: var(--muted); }
-
-.profile-card {
-  background: var(--panel);
-  padding: 20px;
-  border-radius: 15px;
-}
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.8);
-  z-index: 20;
-  padding: 20px;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-content {
-  width: 100%;
-  max-width: 420px;
-  background: var(--panel);
-  border: 1px solid rgba(214,173,85,.3);
-  padding: 22px;
-  border-radius: 17px;
-}
-
-.modal-content h3 { color: var(--gold2); }
-
-.modal-content p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.close-btn {
-  background: var(--panel2);
-  color: white;
-  border: 1px solid var(--border);
-  width: 100%;
-  padding: 12px;
-  border-radius: 9px;
-  margin-top: 12px;
-}
-
-.empty {
-  color: var(--muted);
-  text-align: center;
-  padding: 30px 10px;
-  background: var(--panel);
-  border-radius: 12px;
-  font-size: 13px;
-}
-
-footer {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.6;
-  text-align: center;
-  padding: 25px 10px;
-}
-
-@media(max-width:360px) {
-  .plans { grid-template-columns: 1fr; }
-}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
-
 <body>
 
 <header>
   <div class="brand">
     AURIVEX
-    <small>TRADING BOT</small>
+    <small>TRADING BOT · DEMO</small>
   </div>
-  <div class="status">● ONLINE</div>
+  <div class="header-right">
+    <span class="demo-chip">DEMO</span>
+    <span class="status" id="statusBadge">● CONNECTING</span>
+  </div>
 </header>
+
+<div class="demo-banner">
+  Demo only — balances, deposits, withdrawals, payouts and review decisions are simulated.
+  No real funds move through this app.
+</div>
 
 <main>
 
 <!-- DASHBOARD -->
 <section id="dashboard" class="page active">
-
   <div class="welcome">
-    <h2>Welcome to AURIVEX</h2>
-    <p>Your investment proposal dashboard.</p>
+    <h2>Welcome, <span id="userName">Demo Visitor</span></h2>
+    <p>Your AURIVEX demo dashboard.</p>
   </div>
 
   <div class="balance-card">
-    <div class="label">Demo account balance</div>
-    <div class="balance">€10,000.00</div>
+    <div class="label">Available simulated balance</div>
+    <div class="balance" id="balanceValue">—</div>
+    <div class="balance-sub">Locked in pending withdrawals: <strong id="lockedValue">—</strong></div>
     <div class="demo-note">SIMULATED DISPLAY — NOT REAL FUNDS</div>
   </div>
 
@@ -367,23 +48,39 @@ footer {
       <strong id="savedCount">0</strong>
     </div>
     <div class="stat">
+      <small>Investments</small>
+      <strong id="investmentCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>Pending review</small>
+      <strong id="pendingReviewCount">0</strong>
+    </div>
+    <div class="stat">
       <small>Account status</small>
-      <strong style="color:var(--gold2)">Demo</strong>
+      <strong style="color:var(--gold-2)">Demo</strong>
     </div>
   </div>
 
   <div class="section-title">
     <h3>Investment packages</h3>
-    <span>8 proposals</span>
+    <span>Company-provided terms · unverified</span>
   </div>
 
   <div class="notice">
-    The following figures were submitted as proposed investment terms.
-    They are pending independent verification and are not guaranteed returns.
-    No deposits or payouts are processed in this demo.
+    The following figures are company-provided package proposals. They are
+    pending independent verification and are not guaranteed returns.
+    This demo does not accept deposits, process withdrawals, or pay real money.
   </div>
 
   <div class="plans" id="dashboardPlans"></div>
+  <button class="link-btn" onclick="showPage('packages')">Open packages page →</button>
+
+  <div class="section-title">
+    <h3>Recent activity</h3>
+    <span>Simulated records</span>
+  </div>
+  <div id="recentActivity"></div>
+  <button class="link-btn" onclick="boot()">Refresh demo data →</button>
 </section>
 
 <!-- PACKAGES -->
@@ -392,222 +89,193 @@ footer {
     <h2>Investment packages</h2>
     <p>Review the submitted package proposals.</p>
   </div>
+
   <div class="notice">
-    All displayed payout figures are unverified proposals, not promises
-    of performance or evidence of available funds.
+    All displayed payout figures are unverified proposals, not promises of
+    performance or evidence of available funds. Starting a package only creates
+    a simulated record in this demo.
   </div>
+
   <div class="plans" id="allPlans"></div>
 </section>
 
-<!-- HISTORY -->
-<section id="history" class="page">
+<!-- PORTFOLIO -->
+<section id="portfolio" class="page">
   <div class="welcome">
-    <h2>Package history</h2>
-    <p>Your locally saved demo proposals.</p>
+    <h2>Portfolio &amp; history</h2>
+    <p>Your simulated investment records and saved proposals.</p>
   </div>
-  <div id="historyList"></div>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <small>Total committed (simulated)</small>
+      <strong id="totalCommitted">€0.00</strong>
+    </div>
+    <div class="stat">
+      <small>Active investments</small>
+      <strong id="activeInvestments">0</strong>
+    </div>
+    <div class="stat">
+      <small>Pending company review</small>
+      <strong id="portfolioPendingReviews">0</strong>
+    </div>
+    <div class="stat">
+      <small>Completed</small>
+      <strong id="completedInvestments">0</strong>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h3>Investment records</h3>
+    <span>Company review status tracking</span>
+  </div>
+  <div id="investmentList"></div>
+
+  <div class="section-title">
+    <h3>Saved proposals</h3>
+    <span id="savedPlansLabel">0 saved</span>
+  </div>
+  <div id="savedList"></div>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="page">
+  <div class="welcome">
+    <h2>Demo wallet</h2>
+    <p>Simulated deposit and withdrawal requests.</p>
+  </div>
+
+  <div class="notice">
+    No real money can be deposited or withdrawn. These forms only create demo
+    records for the admin review flow. No bank details, card numbers, wallet
+    addresses, or payment instructions are collected.
+  </div>
+
+  <div class="wallet-grid">
+    <form class="panel form" id="depositForm">
+      <h3>Simulated deposit</h3>
+      <p class="muted">Creates a pending demo request. Balance changes only after admin approval.</p>
+      <label>Amount (€)
+        <input type="number" id="depositAmount" min="1" step="0.01" placeholder="250.00" required>
+      </label>
+      <label>Method
+        <select id="depositMethod">
+          <option value="simulated-bank">Simulated bank transfer</option>
+          <option value="simulated-card">Simulated card</option>
+          <option value="simulated-crypto">Simulated crypto</option>
+        </select>
+      </label>
+      <button class="primary-btn" type="submit">Request simulated deposit</button>
+    </form>
+
+    <form class="panel form" id="withdrawalForm">
+      <h3>Simulated withdrawal</h3>
+      <p class="muted">Available: <strong id="withdrawAvailable">—</strong></p>
+      <label>Amount (€)
+        <input type="number" id="withdrawalAmount" min="1" step="0.01" placeholder="100.00" required>
+      </label>
+      <p class="muted">The amount is locked in the demo balance while the request is pending.</p>
+      <button class="primary-btn" type="submit">Request simulated withdrawal</button>
+    </form>
+  </div>
+
+  <div class="section-title">
+    <h3>Deposit requests</h3>
+    <span>Simulated only</span>
+  </div>
+  <div id="depositList"></div>
+
+  <div class="section-title">
+    <h3>Withdrawal requests</h3>
+    <span>Simulated only</span>
+  </div>
+  <div id="withdrawalList"></div>
 </section>
 
 <!-- PROFILE -->
 <section id="profile" class="page">
   <div class="welcome">
     <h2>My profile</h2>
-    <p>Account information.</p>
+    <p>Your demo account information.</p>
   </div>
 
   <div class="profile-card">
-    <p class="muted">Platform</p>
-    <strong>AURIVEX TRADING BOT</strong>
-    <hr style="border-color:var(--border);margin:18px 0">
-    <p class="muted">Account type</p>
-    <strong>Demo account</strong>
-    <hr style="border-color:var(--border);margin:18px 0">
-    <p class="muted">Account activity</p>
-    <strong>Local browser session</strong>
-    <button class="primary-btn" onclick="resetHistory()">
-      Clear demo history
-    </button>
-  </div>
-</section>
+    <form class="form" id="profileForm">
+      <label>Display name
+        <input type="text" id="displayNameInput" maxlength="40" required>
+      </label>
+      <button class="primary-btn" type="submit">Save display name</button>
+    </form>
 
-<footer>
-  AURIVEX TRADING BOT · DEMONSTRATION INTERFACE<br>
-  Submitted package terms are unverified. Investment involves risk.
-  No real financial transactions take place through this demo.
-</footer>
+    <hr>
+    <p class="muted">Platform</p>
+    <strong>AURIVEX TRADING BOT · DEMO</strong>
+
+    <p class="muted">Account type</p>
+    <strong>Demo account <span id="identityType"></span></strong>
+
+    <p class="muted">Member since</p>
+    <strong id="memberSince">—</strong>
+
+    <p class="muted">Account activity</p>
+    <strong id="accountActivity">Server-side demo session</strong>
+
+    <button class="danger-btn" style="width:100%;margin-top:18px" onclick="clearProposals()">
+      Clear saved proposals
+    </button>
+
+    <a class="link-btn" href="/admin" target="_blank" rel="noopener">
+      Open demo admin console →
+    </a>
+    <p class="muted" style="font-size:10px;margin-top:2px">
+      The admin token is printed in the terminal where the server is running.
+    </p>
+  </div>
+
+  <footer>
+    AURIVEX TRADING BOT · DEMONSTRATION INTERFACE<br>
+    Submitted package terms are unverified. Investment involves risk.
+    This demo does not process real deposits, payouts, or withdrawals.
+  </footer>
+</section>
 
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="showPage('dashboard',this)">
+  <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard', this)">
     <span>⌂</span>Home
   </button>
-  <button class="nav-item" onclick="showPage('packages',this)">
+  <button class="nav-item" data-page="packages" onclick="showPage('packages', this)">
     <span>◈</span>Packages
   </button>
-  <button class="nav-item" onclick="showPage('history',this)">
-    <span>◷</span>History
+  <button class="nav-item" data-page="portfolio" onclick="showPage('portfolio', this)">
+    <span>▤</span>Portfolio
   </button>
-  <button class="nav-item" onclick="showPage('profile',this)">
+  <button class="nav-item" data-page="wallet" onclick="showPage('wallet', this)">
+    <span>◍</span>Wallet
+  </button>
+  <button class="nav-item" data-page="profile" onclick="showPage('profile', this)">
     <span>♙</span>Profile
   </button>
 </nav>
 
-<!-- PROPOSAL MODAL -->
-<div class="modal" id="proposalModal">
+<!-- PACKAGE MODAL -->
+<div class="modal" id="proposalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-content">
     <h3 id="modalTitle">Package details</h3>
     <div id="modalDetails"></div>
-    <button class="primary-btn" onclick="saveProposal()">
-      Save proposal
+    <button class="primary-btn" id="saveProposalBtn" onclick="saveProposal()">
+      Save to watchlist
     </button>
-    <button class="close-btn" onclick="closeModal()">
-      Close
+    <button class="primary-btn" id="investBtn" onclick="createInvestment()">
+      Create simulated investment
     </button>
+    <button class="close-btn" onclick="closeModal()">Close</button>
   </div>
 </div>
 
-<script>
-const tg = window.Telegram?.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-}
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-const plans = [
-  {name:"Starter",amount:200,payout:400,roi:100},
-  {name:"Silver",amount:500,payout:2500,roi:400},
-  {name:"Gold",amount:1000,payout:10000,roi:900},
-  {name:"Platinum",amount:2000,payout:40000,roi:1900},
-  {name:"Diamond",amount:3000,payout:90000,roi:2900},
-  {name:"Elite",amount:5000,payout:250000,roi:4900},
-  {name:"Premium",amount:7500,payout:562500,roi:7400},
-  {name:"Ultimate",amount:10000,payout:1000000,roi:9900}
-];
-
-let selectedPlan = null;
-
-let saved = JSON.parse(
-  localStorage.getItem("aurivex_saved") || "[]"
-);
-
-function money(value) {
-  return "€" + Number(value).toLocaleString("en-US");
-}
-
-function renderPlans() {
-  const html = plans.map((plan,index) => `
-    <div class="plan">
-      <h4>${plan.name} Package</h4>
-      <div class="caption">Proposed investment</div>
-      <div class="amount">${money(plan.amount)}</div>
-      <div class="caption">Proposed payout</div>
-      <div class="payout">${money(plan.payout)}</div>
-      <div class="roi">${plan.roi.toLocaleString()}% proposed ROI</div>
-      <div class="pending">
-        Submitted terms · Pending verification
-      </div>
-      <button onclick="viewProposal(${index})">
-        View proposal
-      </button>
-    </div>
-  `).join("");
-
-  document.getElementById("dashboardPlans").innerHTML = html;
-  document.getElementById("allPlans").innerHTML = html;
-}
-
-function viewProposal(index) {
-  selectedPlan = plans[index];
-
-  document.getElementById("modalTitle").textContent =
-    selectedPlan.name + " Package";
-
-  document.getElementById("modalDetails").innerHTML = `
-    <p>Proposed investment: <strong>${money(selectedPlan.amount)}</strong></p>
-    <p>Proposed payout: <strong>${money(selectedPlan.payout)}</strong></p>
-    <p>Submitted ROI: <strong>${selectedPlan.roi}%</strong></p>
-    <p>Verification: <strong>Pending</strong></p>
-    <p>These figures are unverified. This demo does not accept deposits
-    or promise payment of the proposed amount.</p>
-  `;
-
-  document.getElementById("proposalModal").style.display = "flex";
-}
-
-function closeModal() {
-  document.getElementById("proposalModal").style.display = "none";
-}
-
-function saveProposal() {
-  if (!selectedPlan) return;
-
-  const exists = saved.some(
-    item => item.name === selectedPlan.name
-  );
-
-  if (!exists) {
-    saved.push({
-      ...selectedPlan,
-      date: new Date().toLocaleDateString()
-    });
-    localStorage.setItem("aurivex_saved",JSON.stringify(saved));
-  }
-
-  updateHistory();
-  closeModal();
-  alert("Proposal saved to your demo history.");
-}
-
-function updateHistory() {
-  document.getElementById("savedCount").textContent = saved.length;
-
-  const list = document.getElementById("historyList");
-
-  if (!saved.length) {
-    list.innerHTML = '<div class="empty">No saved proposals yet.</div>';
-    return;
-  }
-
-  list.innerHTML = saved.map(item => `
-    <div class="record">
-      <strong>${item.name} Package</strong>
-      <small>
-        Proposed amount: ${money(item.amount)}<br>
-        Proposed payout: ${money(item.payout)}<br>
-        Saved: ${item.date}<br>
-        Status: Pending verification
-      </small>
-    </div>
-  `).join("");
-}
-
-function showPage(page,button) {
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.remove("active");
-  });
-
-  document.getElementById(page).classList.add("active");
-
-  document.querySelectorAll(".nav-item").forEach(item => {
-    item.classList.remove("active");
-  });
-
-  button.classList.add("active");
-  window.scrollTo(0,0);
-}
-
-function resetHistory() {
-  if (!confirm("Clear all saved demo proposals?")) return;
-
-  saved = [];
-  localStorage.removeItem("aurivex_saved");
-  updateHistory();
-}
-
-renderPlans();
-updateHistory();
-</script>
-
+<script src="/app.js" defer></script>
 </body>
 </html>
